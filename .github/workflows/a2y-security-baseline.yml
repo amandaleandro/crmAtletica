@@ -46,6 +46,7 @@ jobs:
           echo "Tracked parent snapshot passed secret scanning."
           if git ls-tree -r HEAD | grep -q '^160000 '; then
             if [ ! -f .gitmodules ]; then
+              git ls-tree -r HEAD | awk '$1 == "160000" { print "Unconfigured gitlink path: " $0 }'
               echo "::error::Unconfigured Git submodule reference; repository coverage is incomplete."
               exit 1
             fi
